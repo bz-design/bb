@@ -1,0 +1,41 @@
+name: V3 modellerini yeniden üret
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: v3-regeneration-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Kaynakları kontrol et
+        run: python src/regenerate.py --check-inputs
+      - name: Bağımlılıkları kur
+        run: python -m pip install -r requirements.txt
+      - name: Modelleri üret ve doğrula
+        env:
+          MPLCONFIGDIR: ${{ github.workspace }}/.mpl-cache
+        run: python src/regenerate.py --build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: duman-emici-v3-modeller
+          path: models/
+      - name: Çıktıları depoya kaydet
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add models PROJECT_STATUS.json README.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'V3 modellerini kaynaklardan yeniden üret'
+            git push
+          fi

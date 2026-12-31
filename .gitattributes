@@ -1,0 +1,7 @@
+*.step -diff -text
+*.stp -diff -text
+*.glb binary
+*.3mf binary
+*.stl binary
+*.png binary
+*.zip binary

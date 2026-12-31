@@ -1,0 +1,17 @@
+{
+  "original_source_recovered": false,
+  "manufacturing_model": false,
+  "reference_shape_validity_checked": true,
+  "parts": 30,
+  "scene_size_mm": [
+    95.0,
+    64.35000000000002,
+    169.5
+  ],
+  "limitations": [
+    "Support, corner radii, grille and fan blade geometry illustrative",
+    "No full-source assembly, DFM, thermal or physical validation"
+  ],
+  "glb_bytes": 385116,
+  "step_bytes": 1789199
+}

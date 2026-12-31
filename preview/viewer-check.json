@@ -1,0 +1,11 @@
+{
+  "html_content_rendered": true,
+  "webgl_errors": 0,
+  "javascript_errors": [],
+  "drag_rotation_passed": true,
+  "view_switch_passed": true,
+  "mobile_width_passed": true,
+  "parts": 30,
+  "is_production_model": false,
+  "test_note": "HTML content loaded directly; managed browser blocks file:// navigation"
+}

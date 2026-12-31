@@ -1,0 +1,19 @@
+{
+  "state": "missing_source_cad",
+  "original_v3_archive_restored": false,
+  "cad_models_available": false,
+  "project_notes_available": true,
+  "regeneration_code_available": true,
+  "geometry_verified_in_current_workspace": false,
+  "physical_tests_performed": false,
+  "required_sources": [
+    "LTS Fume Extractor.3mf",
+    "12v Base.3mf"
+  ],
+  "optional_source": "TPU Feet.stl",
+  "reference_preview_available": true,
+  "reference_preview_is_original_v3": false,
+  "reference_preview_is_manufacturing_model": false,
+  "reference_shape_validity_checked": true,
+  "configured_github_repository": "bz-design/bb"
+}
